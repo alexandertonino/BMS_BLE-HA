@@ -7,6 +7,23 @@
 
 This integration allows to monitor Bluetooth Low Energy (BLE) battery management systems (BMS) from within [Home Assistant](https://www.home-assistant.io/). After installation, no configuration is required. You can use the [ESPHome Bluetooth proxy][btproxy-url] to extend the Bluetooth coverage range. By using standard dashboard cards, it is easy to visualize the current state of remote batteries.
 
+> [!NOTE]
+> **This is a fork** of [patman15/BMS_BLE-HA](https://github.com/patman15/BMS_BLE-HA), kept in sync with upstream releases.
+> It adds an opt-in **balancer switch for JK BMS** (turn cell balancing on/off from Home Assistant).
+> Details, behaviour and tested hardware: [FORK.md](FORK.md).
+>
+> **Install via HACS (custom repository):**
+> 1. If the original integration is installed via HACS, remove it in HACS first (keep the device in Home Assistant, do not restart yet).
+> 2. HACS → ⋮ → *Custom repositories* → add `https://github.com/alexandertonino/BMS_BLE-HA` as type *Integration*, or use
+>    [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=alexandertonino&repository=BMS_BLE-HA&category=Integration)
+> 3. Download, restart Home Assistant. The switch *Balancer* is disabled by default; enable it in the entity settings.
+>
+> | Tested with | Hardware | Firmware |
+> |---|---|---|
+> | JK-PB2A16S20P | 15A | 15.41 |
+>
+> Issues with the balancer switch: [this fork](https://github.com/alexandertonino/BMS_BLE-HA/issues). Everything else: [upstream](https://github.com/patman15/BMS_BLE-HA/issues).
+
 <img width="702" height="350" alt="bms_ble" src="https://github.com/user-attachments/assets/69e4dccb-8cc4-43e3-ad86-83c70ed4ffb7" />
 
 * [Features](#features)
