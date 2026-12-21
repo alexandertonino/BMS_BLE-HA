@@ -81,6 +81,11 @@ class BTBmsCoordinator(DataUpdateCoordinator[BMSSample]):
 
         return self._link_q.count(True) * 100 // len(self._link_q)
 
+    @property
+    def bms(self) -> BaseBMS:
+        """Return the BMS device."""
+        return self._device
+
     @override
     async def async_shutdown(self) -> None:
         """Shutdown coordinator and any connection."""

@@ -66,7 +66,7 @@
       "min_cell_voltage_index": {
         "name": "Zelle mit der niedrigsten Spannung"
       },
-          "problem_severity": {
+      "problem_severity": {
         "name": "Problem severity",
         "state": {
           "ok": "OK",
@@ -108,7 +108,12 @@
       },
       "temperature_ambient": {
         "name": "Sensor #{id} Umgebungstemperatur"
-      }     
+      }
+    },
+    "switch": {
+      "balancer_switch": {
+        "name": "Balancer"
+      }
     }
   },
   "exceptions": {
@@ -129,6 +134,15 @@
     },
     "missing_unique_id": {
       "message": "Eindeutige ID für Gerät fehlt."
+    },
+    "balancer_unsupported": {
+      "message": "Balancer-Schaltung wird von dieser BMS-Firmware nicht unterstützt (JK-Firmware 11 oder neuer erforderlich)"
+    },
+    "balancer_verify_failed": {
+      "message": "Balancer-Überprüfung fehlgeschlagen"
+    },
+    "balancer_write_failed": {
+      "message": "Fehler beim Schreiben des Balancer-Zustands"
     }
   },
   "options": {
