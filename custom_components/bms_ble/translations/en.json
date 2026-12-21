@@ -109,6 +109,11 @@
       "temperature_ambient": {
         "name": "Sensor #{id} ambient temperature"
       }
+    },
+    "switch": {
+      "balancer_switch": {
+        "name": "Balancer"
+      }
     }
   },
   "exceptions": {
@@ -129,6 +134,15 @@
     },
     "missing_unique_id": {
       "message": "Missing unique ID for device."
+    },
+    "balancer_unsupported": {
+      "message": "Balancer switching is not supported by this BMS (JK firmware 11 or newer required)"
+    },
+    "balancer_verify_failed": {
+      "message": "Balancer write verification failed"
+    },
+    "balancer_write_failed": {
+      "message": "Failed to write balancer state"
     }
   },
   "options": {
