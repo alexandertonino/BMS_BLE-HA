@@ -86,13 +86,14 @@ async def async_jk_set_balancer(bms: BaseBMS, on: bool) -> bool:
     bms = _as_jk(bms)
 
     async def _set_op(bms_inner: JikongBMS) -> bool:
-        # First exactly ONE write without waiting for notify
+        # One write request without waiting for notify (no retry here; the
+        # library may repeat it once with the other write mode on a BLE error)
         await bms_inner._await_msg(
             JikongBMS._cmd(JK_REG_BALANCER, (1 if on else 0).to_bytes(4, "little")),
             char=bms_inner._char_write_handle,
             await_notify=False,
         )
-        # Read-back identical to get (valid_reply=0x01, 0x96 request, byte 126)
+        # Read back like async_jk_get_balancer (settings frame, byte 126)
         bms_inner._valid_reply = JK_FRAME_SETTINGS
         await bms_inner._await_msg(
             JikongBMS._cmd(JK_CMD_CELL_INFO), char=bms_inner._char_write_handle

@@ -7,7 +7,7 @@ Fork of [patman15/BMS_BLE-HA](https://github.com/patman15/BMS_BLE-HA) (Apache-2.
 An opt-in switch to turn cell balancing of a JK BMS (JK02_32S protocol, firmware 11 or newer) on or off.
 
 - Disabled by default (entity category *config*); enable it in the entity settings.
-- Only writes when you toggle it. Never writes at startup.
+- Changes the BMS setting only when you toggle it. Startup and the periodic refresh only send a read request.
 - Every write is verified by reading the BMS settings back; a mismatch is reported as an error.
 - The state is re-read every 10 minutes, so changes made in the JK app show up.
 
