@@ -1,5 +1,5 @@
 {
   "name": "BLE Battery Management System (BMS)",
-  "homeassistant": "2026.8.0",
+  "homeassistant": "2026.12.2",
   "render_readme": true
 }
