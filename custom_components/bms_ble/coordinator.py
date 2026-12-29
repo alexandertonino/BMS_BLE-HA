@@ -48,8 +48,8 @@ class BTBmsCoordinator(DataUpdateCoordinator[BMSSample]):
         )  # track BMS update issues
         self._mac: Final = ble_device.address
         self._stale: bool = False  # indicates no BMS response for significant time
-        self._limits_pending: bool = True
-        self.limits: BMSLimits = {}
+        self._request_limits: bool = True
+        self.limits: BMSLimits = BMSLimits()
 
         LOGGER.debug(
             "Initializing coordinator for %s (%s) as %s",
@@ -142,7 +142,7 @@ class BTBmsCoordinator(DataUpdateCoordinator[BMSSample]):
             )
             return
 
-        self._limits_pending = False
+        self._request_limits = False
         if limits != self.limits:
             self.limits = limits
             # required as unchanged sample data does not notify listeners
@@ -156,7 +156,7 @@ class BTBmsCoordinator(DataUpdateCoordinator[BMSSample]):
 
         if self._device_stale():
             await self._device.disconnect(reset=True)
-            self._limits_pending = True
+            self._request_limits = True
 
         start: Final = monotonic()
         try:
@@ -180,7 +180,7 @@ class BTBmsCoordinator(DataUpdateCoordinator[BMSSample]):
                 },
             ) from err
         except BMSError as err:
-            self._limits_pending = True
+            self._request_limits = True
             raise UpdateFailed(
                 translation_domain=DOMAIN, translation_key="bms_timeout"
             ) from err
@@ -192,7 +192,7 @@ class BTBmsCoordinator(DataUpdateCoordinator[BMSSample]):
         self._link_q[-1] = True  # set success
         LOGGER.debug("%s: BMS data sample %s", self.name, bms_data)
 
-        if self._limits_pending:
+        if self._request_limits:
             await self._async_update_limits()
 
         return bms_data
