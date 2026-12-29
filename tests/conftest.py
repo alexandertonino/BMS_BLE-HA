@@ -407,6 +407,7 @@ async def mock_update_full(self) -> BMSSample:
         balancer=False,
         battery_charging=True,
         battery_health=73,
+        cell_voltages=[3.1, 3.2, 3.3, 3.4],
         charge_mosfet=False,
         design_capacity=173,
         discharge_mosfet=False,
@@ -415,7 +416,7 @@ async def mock_update_full(self) -> BMSSample:
 
 async def mock_limits(_self) -> BMSLimits:
     """Return mocked BMS limits."""
-    return {Limit.CELL_OVP: Threshold(trip=3.65)}
+    return BMSLimits({Limit.CELL_OVP: Threshold(trip=3.65)})
 
 async def mock_exception(_self) -> BMSSample:
     """Failing version of a BMS update to mock initial coordinator update."""
